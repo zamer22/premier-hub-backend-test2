@@ -1,4 +1,4 @@
-name: Build and Deploy Backend (prod)
+name: Build and Deploy Backend (test2)
 
 on:
   push:
@@ -6,17 +6,17 @@ on:
 
 jobs:
   deploy:
-    runs-on: self-hosted
+    runs-on: test2-backend
     steps:
       - uses: actions/checkout@v4
 
       - name: Build image
         run: |
-          docker build -t premier-api:${{ github.sha }} -t premier-api:latest ./api
+          docker build -t premier-api:${{ github.sha }} -t premier-api:test2 ./api
           docker save premier-api:${{ github.sha }} | sudo k3s ctr images import -
 
       - name: Deploy to K3s
         run: |
-          kubectl set image deployment/api api=premier-api:${{ github.sha }} -n prod
-          kubectl rollout status deployment/api -n prod --timeout=120s
+          kubectl set image deployment/api api=premier-api:${{ github.sha }} -n test2
+          kubectl rollout status deployment/api -n test2 --timeout=120s
 
